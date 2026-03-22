@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alpha Design Spot — Digital Marketing Company</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════ */
+:root {
+  --bg:        #f7f5f2;
+  --bg2:       #f0ede8;
+  --white:     #ffffff;
+  --orange:    #f59e0b;
+  --orange-d:  #d97706;
+  --orange-lt: rgba(245,158,11,0.12);
+  --dark:      #1f2937;
+  --dark2:     #111827;
+  --mid:       #6b7280;
+  --light:     #9ca3af;
+  --border:    rgba(0,0,0,0.07);
+
+  /* iOS Glass */
+  --glass-bg:      rgba(255,255,255,0.68);
+  --glass-bg-2:    rgba(255,255,255,0.82);
+  --glass-border:  rgba(255,255,255,0.45);
+  --glass-shadow:  0 8px 32px rgba(0,0,0,0.08), 0 1px 0 rgba(255,255,255,0.6) inset;
+
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --ease: cubic-bezier(0.34,1.26,0.64,1);
+  --ease-std: cubic-bezier(0.4,0,0.2,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: inherit; border: none; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 2px; }
+
+/* ═══════════════════════════════════════
+   PRELOADER
+═══════════════════════════════════════ */
+#preloader {
+  position: fixed; inset: 0;
+  background: #fff;
+  z-index: 9999;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 20px;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+#preloader.out { opacity: 0; transform: translateY(-100%); pointer-events: none; }
+
+.pre-logo {
+  display: flex; align-items: center; gap: 10px;
+}
+.pre-logo-icon {
+  width: 52px; height: 52px;
+  background: var(--orange);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 1.4rem;
+  color: #fff;
+  animation: logoSpin 1.5s ease-in-out infinite alternate;
+}
+@keyframes logoSpin {
+  from { border-radius: 14px; transform: rotate(-5deg); }
+  to   { border-radius: 26px; transform: rotate(5deg); }
+}
+.pre-logo-text {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--dark);
+}
+.pre-logo-text span { color: var(--orange); }
+
+.pre-bar-wrap {
+  width: 180px; height: 3px;
+  background: var(--bg2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.pre-bar-fill {
+  height: 100%; width: 0;
+  background: var(--orange);
+  border-radius: 3px;
+  animation: preBar 1.8s ease forwards;
+}
+@keyframes preBar { to { width: 100%; } }
+
+.pre-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--light);
+}
+
+/* ═══════════════════════════════════════
+   UTILS
+═══════════════════════════════════════ */
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--orange);
+  background: var(--orange-lt);
+  padding: 6px 14px;
+  border-radius: 50px;
+  margin-bottom: 1rem;
+}
+.section-tag::before { content: '◆'; font-size: 0.5rem; }
+
+.sec-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 800;
+  color: var(--dark);
+  line-height: 1.2;
+}
+.sec-title span { color: var(--orange); }
+
+.sec-sub {
+  font-size: 0.92rem;
+  color: var(--mid);
+  line-height: 1.8;
+  max-width: 520px;
+}
+
+.sec-pad { padding: clamp(64px,8vw,100px) clamp(20px,5%,80px); }
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 28px;
+  background: var(--orange);
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  border-radius: 50px;
+  transition: all 0.28s var(--ease);
+  box-shadow: 0 4px 20px rgba(245,158,11,0.35);
+  min-height: 48px;
+  border: 2px solid transparent;
+}
+.btn-primary:hover { background: var(--orange-d); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(245,158,11,0.45); }
+
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 28px;
+  background: transparent;
+  color: var(--dark);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  border-radius: 50px;
+  border: 2px solid rgba(0,0,0,0.12);
+  transition: all 0.28s var(--ease-std);
+  min-height: 48px;
+}
+.btn-outline:hover { border-color: var(--orange); color: var(--orange); transform: translateY(-2px); }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+.d1 { transition-delay: 0.1s; }
+.d2 { transition-delay: 0.2s; }
+.d3 { transition-delay: 0.3s; }
+.d4 { transition-delay: 0.4s; }
+.d5 { transition-delay: 0.5s; }
+.d6 { transition-delay: 0.6s; }
+
+/* ═══════════════════════════════════════
+   1. iOS GLASS NAVBAR
+═══════════════════════════════════════ */
+#nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 800;
+  padding: 0 clamp(16px,4%,60px);
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  /* ── iOS UIVisualEffectView / UIBlurEffect ── */
+  backdrop-filter: blur(20px) saturate(1.8);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  background: var(--glass-bg);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: backdrop-filter 0.3s ease, -webkit-backdrop-filter 0.3s ease,
+              background 0.3s ease, box-shadow 0.3s ease, height 0.3s ease;
+}
+
+/* Scroll: increase blur + opacity — mimics UIBlurEffect threshold */
+#nav.scrolled {
+  backdrop-filter: blur(30px) saturate(2);
+  -webkit-backdrop-filter: blur(30px) saturate(2);
+  background: var(--glass-bg-2);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.12), 0 1px 0 rgba(255,255,255,0.8) inset;
+  height: 60px;
+}
+
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  flex-shrink: 0;
+}
+.nav-logo-icon {
+  width: 38px; height: 38px;
+  background: var(--orange);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900; font-size: 1rem;
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(245,158,11,0.35);
+}
+.nav-logo-name {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: clamp(0.85rem, 2vw, 1rem);
+  color: var(--dark);
+  white-space: nowrap;
+}
+.nav-logo-name span { color: var(--orange); }
+
+.nav-links {
+  display: none;
+  list-style: none;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.nav-links a {
+  display: flex; align-items: center;
+  padding: 7px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--dark);
+  border-radius: 8px;
+  transition: all 0.22s ease;
+  position: relative;
+  white-space: nowrap;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 4px; left: 14px; right: 14px;
+  height: 2px;
+  background: var(--orange);
+  border-radius: 1px;
+  transform: scaleX(0);
+  transition: transform 0.28s var(--ease-std);
+}
+.nav-links a:hover { color: var(--orange); background: var(--orange-lt); }
+.nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+.nav-links a.active { color: var(--orange); }
+
+.nav-cta {
+  display: none;
+  padding: 9px 20px;
+  background: var(--orange);
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  border-radius: 50px;
+  border: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 16px rgba(245,158,11,0.3);
+  white-space: nowrap;
+  min-height: 44px;
+}
+.nav-cta:hover { background: var(--orange-d); transform: translateY(-1px); }
+
+/* Hamburger */
+.ham-btn {
+  display: flex; flex-direction: column; gap: 5px;
+  width: 44px; height: 44px;
+  align-items: center; justify-content: center;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.ham-btn span {
+  display: block;
+  width: 18px; height: 2px;
+  background: var(--dark);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+.ham-btn.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+.ham-btn.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.ham-btn.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+/* Mobile glass drawer */
+#mob-menu {
+  position: fixed;
+  top: 68px; left: 12px; right: 12px;
+  z-index: 799;
+  backdrop-filter: blur(28px) saturate(2);
+  -webkit-backdrop-filter: blur(28px) saturate(2);
+  background: rgba(255,255,255,0.88);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.14);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transform: translateY(-20px) scale(0.96);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.32s var(--ease);
+}
+#mob-menu.open { transform: translateY(0) scale(1); opacity: 1; pointer-events: all; }
+
+#mob-menu a {
+  padding: 12px 16px;
+  font-weight: 600; font-size: 0.9rem;
+  color: var(--dark);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 48px;
+  transition: all 0.22s ease;
+}
+#mob-menu a:hover { background: var(--orange-lt); color: var(--orange); }
+#mob-menu a::after { content: '→'; font-size: 0.8rem; opacity: 0.4; }
+
+#mob-menu .mob-cta {
+  margin-top: 8px;
+  padding: 13px;
+  background: var(--orange);
+  color: #fff;
+  border-radius: 12px;
+  font-weight: 700; font-size: 0.85rem;
+  text-align: center;
+  display: block;
+  min-height: 48px;
+  display: flex; align-items: center; justify-content: center;
+}
+#mob-menu .mob-cta::after { display: none; }
+
+@media (min-width: 768px) {
+  .nav-links { display: flex; }
+  .nav-cta { display: flex; }
+  .ham-btn { display: none; }
+}
+
+/* ═══════════════════════════════════════
+   2. HERO
+═══════════════════════════════════════ */
+#hero {
+  min-height: 100svh;
+  padding-top: 100px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Abstract floating bg shapes */
+.hero-shape {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.06;
+}
+.hero-shape.s1 { width: 600px; height: 600px; background: var(--orange); top: -200px; right: -200px; }
+.hero-shape.s2 { width: 300px; height: 300px; background: var(--orange); bottom: 100px; left: -100px; }
+.hero-shape.s3 { width: 180px; height: 180px; background: #3b82f6; top: 30%; right: 30%; opacity: 0.04; }
+
+/* grid bg */
+#hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0px, rgba(0,0,0,0.025) 1px, transparent 1px, transparent 60px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.025) 0px, rgba(0,0,0,0.025) 1px, transparent 1px, transparent 60px);
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  padding: var(--sec-pad, 0 clamp(20px,5%,80px));
+  width: 100%;
+  padding: clamp(32px,5vw,60px) clamp(20px,5%,80px);
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr 1fr; align-items: center; }
+}
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--orange);
+  background: var(--orange-lt);
+  padding: 6px 14px;
+  border-radius: 50px;
+  margin-bottom: 1.2rem;
+}
+
+.hero-h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-weight: 900;
+  color: var(--dark);
+  line-height: 1.15;
+  margin-bottom: 1.2rem;
+}
+.hero-h1 span { color: var(--orange); }
+
+.hero-p {
+  font-size: 1rem;
+  color: var(--mid);
+  line-height: 1.8;
+  max-width: 480px;
+  margin-bottom: 2rem;
+}
+
+.hero-btns {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  margin-bottom: 2.5rem;
+}
+
+/* Store buttons */
+.store-btn {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 20px;
+  background: var(--dark2);
+  color: #fff;
+  border-radius: 12px;
+  transition: all 0.25s ease;
+  min-height: 52px;
+}
+.store-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+.store-btn svg { width: 22px; height: 22px; fill: #fff; flex-shrink: 0; }
+.store-btn-text { display: flex; flex-direction: column; }
+.store-btn-line1 { font-size: 0.58rem; font-weight: 400; opacity: 0.7; }
+.store-btn-line2 { font-family: 'Montserrat', sans-serif; font-size: 0.88rem; font-weight: 700; }
+
+.hero-stats {
+  display: flex; gap: 2rem; flex-wrap: wrap;
+}
+.hero-stat strong {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.6rem; font-weight: 900;
+  color: var(--dark); display: block;
+}
+.hero-stat span { font-size: 0.76rem; color: var(--mid); font-weight: 500; }
+
+/* Phone mockups */
+.hero-phones {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+  min-height: clamp(300px, 50vw, 500px);
+}
+
+.phone-mock {
+  width: clamp(140px, 22vw, 220px);
+  height: auto;
+  border-radius: 28px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.phone-frame {
+  width: 100%;
+  aspect-ratio: 9/19;
+  border-radius: 28px;
+  background: var(--dark2);
+  border: 3px solid rgba(255,255,255,0.6);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.3);
+  overflow: hidden;
+  position: relative;
+}
+
+.phone-frame::before {
+  content: '';
+  position: absolute;
+  top: 12px; left: 50%; transform: translateX(-50%);
+  width: 45%; height: 18px;
+  background: var(--dark2);
+  border-radius: 0 0 12px 12px;
+  z-index: 10;
+  box-shadow: 0 2px 0 rgba(255,255,255,0.1);
+}
+
+.phone-screen {
+  position: absolute; inset: 0;
+  background: linear-gradient(140deg, #fef3c7 0%, #fff7ed 40%, #fef9f0 100%);
+  display: flex; flex-direction: column;
+  padding: 32px 12px 12px;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.ps-topbar { display: flex; justify-content: space-between; align-items: center; padding: 0 2px; }
+.ps-dot { width: 28px; height: 4px; background: var(--orange); border-radius: 2px; }
+.ps-bell { width: 14px; height: 14px; background: rgba(0,0,0,0.15); border-radius: 4px; }
+
+.ps-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+.ps-card-accent { background: var(--orange); }
+.ps-bar { height: 6px; border-radius: 3px; background: rgba(0,0,0,0.08); margin: 4px 0; }
+.ps-bar.fill { background: var(--orange); }
+.ps-bar.fill2 { background: #10b981; }
+.ps-row { display: flex; gap: 4px; align-items: center; margin: 3px 0; }
+.ps-circle { width: 20px; height: 20px; border-radius: 50%; background: var(--orange); flex-shrink: 0; }
+.ps-lines { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.ps-line { height: 4px; border-radius: 2px; background: rgba(0,0,0,0.08); }
+.ps-line.s { width: 60%; }
+.ps-mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 4px; }
+.ps-mini { height: 28px; background: rgba(245,158,11,0.15); border-radius: 6px; }
+.ps-mini:nth-child(1) { background: var(--orange-lt); }
+.ps-mini:nth-child(2) { background: rgba(16,185,129,0.1); }
+
+.phone1 {
+  transform: rotate(-6deg) translateY(20px);
+  z-index: 1;
+  animation: float1 4s ease-in-out infinite;
+}
+.phone2 {
+  transform: rotate(4deg) translateX(-20px);
+  z-index: 2;
+  animation: float2 4.5s ease-in-out infinite;
+  margin-left: -40px;
+}
+.phone3 {
+  transform: rotate(-3deg) translateY(10px);
+  z-index: 1;
+  animation: float3 5s ease-in-out infinite;
+  margin-left: -30px;
+}
+
+@keyframes float1 { 0%,100% { transform: rotate(-6deg) translateY(20px); } 50% { transform: rotate(-6deg) translateY(0px); } }
+@keyframes float2 { 0%,100% { transform: rotate(4deg) translateX(-20px); } 50% { transform: rotate(4deg) translateX(-20px) translateY(-15px); } }
+@keyframes float3 { 0%,100% { transform: rotate(-3deg) translateY(10px); } 50% { transform: rotate(-3deg) translateY(-8px); } }
+
+/* ═══════════════════════════════════════
+   3. ABOUT
+═══════════════════════════════════════ */
+#about { background: var(--white); }
+
+.about-header { text-align: center; margin-bottom: clamp(36px,5vw,60px); }
+.about-header .sec-sub { margin: 0.8rem auto 0; }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.about-card {
+  background: var(--bg);
+  border-radius: var(--r-md);
+  padding: clamp(24px,3vw,36px);
+  border: 1px solid var(--border);
+  transition: all 0.32s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+.about-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transition: transform 0.35s ease;
+}
+.about-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(0,0,0,0.09); background: #fff; }
+.about-card:hover::before { transform: scaleX(1); }
+
+.about-icon {
+  width: 52px; height: 52px;
+  background: var(--orange-lt);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1.2rem;
+  transition: background 0.3s;
+}
+.about-card:hover .about-icon { background: var(--orange); }
+.about-card:hover .about-icon span { filter: brightness(10); }
+
+.about-card h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin-bottom: 0.6rem;
+  color: var(--dark);
+}
+.about-card p { font-size: 0.85rem; color: var(--mid); line-height: 1.7; }
+
+/* ═══════════════════════════════════════
+   4. FEATURES GRID
+═══════════════════════════════════════ */
+#features { background: var(--bg); }
+
+.features-header { text-align: center; margin-bottom: clamp(36px,5vw,60px); }
+.features-header .sec-sub { margin: 0.8rem auto 0; }
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.feat-card {
+  background: var(--white);
+  border-radius: var(--r-md);
+  padding: clamp(22px,3vw,32px);
+  border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 12px;
+  transition: all 0.3s var(--ease);
+  cursor: default;
+}
+.feat-card:hover { transform: scale(1.03) translateY(-4px); box-shadow: 0 16px 44px rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.3); }
+
+.feat-icon-wrap {
+  width: 54px; height: 54px;
+  border-radius: 50%;
+  background: var(--orange-lt);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+.feat-card:hover .feat-icon-wrap { background: var(--orange); box-shadow: 0 8px 24px rgba(245,158,11,0.4); }
+
+.feat-card h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--dark);
+}
+.feat-card p { font-size: 0.82rem; color: var(--mid); line-height: 1.6; }
+
+/* ═══════════════════════════════════════
+   5. VIDEO / SHOWCASE
+═══════════════════════════════════════ */
+#showcase { background: var(--white); }
+
+.showcase-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .showcase-inner { grid-template-columns: 1fr 1fr; }
+}
+
+.showcase-text .sec-sub { margin-top: 0.8rem; margin-bottom: 1.8rem; }
+
+.showcase-video {
+  position: relative;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.16);
+}
+
+.video-thumb {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 12px;
+}
+
+/* Decorative bars in video */
+.v-bars {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  display: flex; align-items: flex-end; gap: 3px; height: 60px; padding: 0 16px 8px;
+  opacity: 0.3;
+}
+.v-bar { flex: 1; background: var(--orange); border-radius: 2px 2px 0 0; animation: vbar 1.4s ease-in-out infinite alternate; }
+.v-bar:nth-child(2) { animation-delay: 0.2s; }
+.v-bar:nth-child(3) { animation-delay: 0.4s; }
+.v-bar:nth-child(4) { animation-delay: 0.1s; }
+.v-bar:nth-child(5) { animation-delay: 0.3s; }
+.v-bar:nth-child(6) { animation-delay: 0.5s; }
+.v-bar:nth-child(7) { animation-delay: 0.25s; }
+.v-bar:nth-child(8) { animation-delay: 0.45s; }
+@keyframes vbar { from { height: 20%; } to { height: 80%; } }
+
+.play-btn {
+  width: 70px; height: 70px;
+  background: var(--orange);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 32px rgba(245,158,11,0.5);
+  transition: transform 0.28s var(--ease);
+  z-index: 1;
+}
+.play-btn:hover { transform: scale(1.12); }
+.play-btn svg { width: 28px; height: 28px; fill: #fff; margin-left: 4px; }
+.play-label { color: rgba(255,255,255,0.6); font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; z-index: 1; }
+
+.showcase-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.sg-card {
+  border-radius: var(--r-md);
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  position: relative;
+  background: var(--bg2);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.sg-card:hover { transform: scale(1.04); box-shadow: 0 16px 40px rgba(0,0,0,0.14); }
+.sg-card:first-child { grid-column: 1 / -1; aspect-ratio: 16/7; }
+
+.sg-inner {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem;
+}
+.sgc1 { background: linear-gradient(135deg, #fef3c7, #fde68a); }
+.sgc2 { background: linear-gradient(135deg, #d1fae5, #a7f3d0); }
+.sgc3 { background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
+.sgc4 { background: linear-gradient(135deg, #fce7f3, #fbcfe8); }
+
+/* ═══════════════════════════════════════
+   6. CUSTOMIZED FRAME
+═══════════════════════════════════════ */
+#custom-frame { background: var(--bg); }
+
+.cf-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .cf-inner { grid-template-columns: 1fr 1fr; }
+}
+
+.cf-phones {
+  position: relative;
+  min-height: clamp(280px, 40vw, 420px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cf-phone {
+  width: clamp(130px, 18vw, 200px);
+  position: absolute;
+}
+.cf-phone .phone-frame { border-radius: 24px; }
+.cf-phone.p1 { transform: rotate(-8deg) translateX(-30px); z-index: 1; box-shadow: -8px 12px 40px rgba(0,0,0,0.15); }
+.cf-phone.p2 { transform: rotate(3deg) translateX(30px); z-index: 2; box-shadow: 8px 12px 40px rgba(0,0,0,0.18); }
+
+.cf-cards { display: flex; flex-direction: column; gap: 14px; }
+
+.cf-card {
+  background: var(--white);
+  border-radius: var(--r-md);
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  /* subtle glass highlight border */
+  box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 4px 16px rgba(0,0,0,0.05);
+  transition: all 0.28s var(--ease);
+}
+.cf-card:hover { transform: translateX(6px); box-shadow: 0 8px 28px rgba(245,158,11,0.12), 0 1px 0 rgba(255,255,255,0.9) inset; border-color: rgba(245,158,11,0.3); }
+
+.cf-card-icon {
+  width: 44px; height: 44px; flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--orange-lt);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  transition: background 0.3s;
+}
+.cf-card:hover .cf-card-icon { background: var(--orange); }
+
+.cf-card h4 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem; font-weight: 800;
+  color: var(--dark); margin-bottom: 4px;
+}
+.cf-card p { font-size: 0.78rem; color: var(--mid); line-height: 1.6; }
+
+/* ═══════════════════════════════════════
+   7. CATEGORY
+═══════════════════════════════════════ */
+#category { background: var(--white); }
+
+.cat-header { text-align: center; margin-bottom: clamp(36px,5vw,56px); }
+.cat-header .sec-sub { margin: 0.8rem auto 0; }
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.cat-card {
+  background: var(--bg);
+  border-radius: var(--r-md);
+  padding: clamp(24px,3vw,36px);
+  border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 12px;
+  transition: all 0.32s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+.cat-card.highlighted {
+  background: var(--orange);
+  border-color: var(--orange-d);
+}
+.cat-card.highlighted h3, .cat-card.highlighted p { color: #fff; }
+.cat-card.highlighted .cat-tag { background: rgba(255,255,255,0.2); color: #fff; }
+
+.cat-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(0,0,0,0.1); }
+
+.cat-emoji { font-size: 2.4rem; }
+.cat-card h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.05rem; font-weight: 800;
+  color: var(--dark);
+}
+.cat-card p { font-size: 0.83rem; color: var(--mid); line-height: 1.6; }
+
+.cat-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 12px;
+  background: var(--orange-lt);
+  color: var(--orange);
+  border-radius: 50px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  width: fit-content;
+}
+
+.explore-btn {
+  margin-top: auto;
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem; font-weight: 700;
+  color: var(--orange);
+  padding: 0;
+  transition: gap 0.25s ease;
+}
+.cat-card.highlighted .explore-btn { color: #fff; }
+.explore-btn:hover { gap: 14px; }
+.explore-btn::after { content: '→'; }
+
+/* ═══════════════════════════════════════
+   8. STATISTICS
+═══════════════════════════════════════ */
+#statistics {
+  background: var(--dark2);
+  position: relative;
+  overflow: hidden;
+}
+
+#statistics::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(245,158,11,0.04) 0px, rgba(245,158,11,0.04) 1px, transparent 1px, transparent 70px),
+    repeating-linear-gradient(90deg, rgba(245,158,11,0.04) 0px, rgba(245,158,11,0.04) 1px, transparent 1px, transparent 70px);
+}
+
+.stats-glow { position: absolute; border-radius: 50%; pointer-events: none; }
+.stats-glow.g1 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(245,158,11,0.12) 0%, transparent 70%); top: -100px; right: -100px; }
+.stats-glow.g2 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(245,158,11,0.08) 0%, transparent 70%); bottom: -80px; left: -80px; }
+
+.stats-header { text-align: center; margin-bottom: clamp(36px,5vw,56px); position: relative; z-index: 1; }
+.stats-header .sec-title { color: #fff; }
+.stats-header .sec-sub { color: rgba(255,255,255,0.5); margin: 0.8rem auto 0; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  position: relative; z-index: 1;
+}
+
+@media (min-width: 768px) {
+  .stats-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.stat-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--r-md);
+  padding: clamp(20px,3vw,36px) clamp(16px,2vw,28px);
+  text-align: center;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(4px);
+}
+.stat-card:hover { background: rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.25); transform: translateY(-4px); }
+
+.stat-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 900;
+  color: var(--orange);
+  line-height: 1;
+  margin-bottom: 8px;
+  display: block;
+}
+.stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); font-weight: 500; }
+
+/* ═══════════════════════════════════════
+   9. SCREENSHOTS CAROUSEL
+═══════════════════════════════════════ */
+#screenshots { background: var(--bg); overflow: hidden; }
+#screenshots .sec-title { text-align: center; margin-bottom: 2rem; }
+
+.ss-track-wrap {
+  overflow: hidden;
+  cursor: grab;
+}
+.ss-track-wrap:active { cursor: grabbing; }
+
+.ss-track {
+  display: flex;
+  gap: 20px;
+  padding: 20px 4px 32px;
+  width: max-content;
+  transition: transform 0.4s var(--ease-std);
+}
+
+.ss-phone {
+  width: clamp(160px, 22vw, 220px);
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+.ss-phone:hover { transform: scale(1.05) translateY(-8px); }
+.ss-phone .phone-frame { border-radius: 26px; }
+.ss-phone .phone-screen {
+  background: linear-gradient(145deg, #fff7ed 0%, #fef3c7 50%, #fde68a 100%);
+}
+
+.ss-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 1.5rem;
+}
+.ss-btn {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  transition: all 0.25s ease;
+  color: var(--dark);
+}
+.ss-btn:hover { background: var(--orange); color: #fff; border-color: var(--orange); }
+.ss-dots { display: flex; gap: 6px; align-items: center; }
+.ss-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--light); cursor: pointer; transition: all 0.25s ease; }
+.ss-dot.active { background: var(--orange); width: 22px; border-radius: 4px; }
+
+/* ═══════════════════════════════════════
+   10. PRICING
+═══════════════════════════════════════ */
+#pricing { background: var(--white); }
+
+.pricing-header { text-align: center; margin-bottom: clamp(36px,5vw,56px); }
+.pricing-header .sec-sub { margin: 0.8rem auto 0; }
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.price-card {
+  background: var(--bg);
+  border-radius: 20px;
+  padding: clamp(24px,3vw,36px);
+  border: 1px solid var(--border);
+  position: relative;
+  transition: all 0.32s var(--ease);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.price-card:hover { transform: translateY(-8px); box-shadow: 0 24px 56px rgba(0,0,0,0.1); }
+
+.price-card.popular {
+  background: var(--dark2);
+  border: none;
+  box-shadow: 0 16px 48px rgba(31,41,55,0.3);
+  transform: scale(1.03);
+}
+.price-card.popular:hover { transform: scale(1.03) translateY(-8px); }
+.price-card.popular h3, .price-card.popular .price-amount, .price-card.popular .price-period { color: #fff; }
+.price-card.popular .price-feat { color: rgba(255,255,255,0.65); }
+.price-card.popular .price-feat::before { background: var(--orange); }
+
+.popular-badge {
+  position: absolute;
+  top: -14px; left: 50%; transform: translateX(-50%);
+  background: var(--orange);
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 5px 16px;
+  border-radius: 50px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(245,158,11,0.4);
+}
+
+.price-plan {
+  font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--orange); margin-bottom: 4px;
+}
+.price-card h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.2rem; font-weight: 800;
+  color: var(--dark); margin-bottom: 4px;
+}
+.price-amount {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 900;
+  color: var(--dark); line-height: 1;
+}
+.price-amount sup { font-size: 1.1rem; vertical-align: super; font-weight: 700; }
+.price-period { font-size: 0.8rem; color: var(--mid); margin-bottom: 1rem; }
+
+.price-divider { height: 1px; background: rgba(0,0,0,0.07); margin: 4px 0; }
+.price-card.popular .price-divider { background: rgba(255,255,255,0.1); }
+
+.price-feats { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.5rem; margin-top: 8px; }
+.price-feat {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.82rem; color: var(--mid);
+}
+.price-feat::before { content: '✓'; color: var(--orange); font-weight: 900; flex-shrink: 0; }
+
+/* ═══════════════════════════════════════
+   11. TESTIMONIALS
+═══════════════════════════════════════ */
+#testimonials { background: var(--bg); overflow: hidden; }
+
+.test-header { text-align: center; margin-bottom: clamp(36px,5vw,56px); }
+.test-header .sec-sub { margin: 0.8rem auto 0; }
+
+.test-track-wrap { overflow: hidden; }
+.test-track {
+  display: flex; gap: 20px;
+  transition: transform 0.45s var(--ease-std);
+}
+
+.test-card {
+  flex: 0 0 calc(100% - 20px);
+  background: var(--white);
+  border-radius: var(--r-md);
+  padding: clamp(24px,3vw,36px);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+@media (min-width: 640px) {
+  .test-card { flex: 0 0 calc(50% - 10px); }
+}
+@media (min-width: 1024px) {
+  .test-card { flex: 0 0 calc(33.333% - 14px); }
+}
+
+.test-stars { display: flex; gap: 4px; margin-bottom: 1rem; }
+.star { color: var(--orange); font-size: 1.1rem; }
+
+.test-quote {
+  font-size: 0.88rem; color: var(--mid);
+  line-height: 1.8; margin-bottom: 1.2rem;
+  font-style: italic;
+}
+.test-quote::before { content: '"'; font-size: 1.4rem; color: var(--orange); line-height: 0; vertical-align: -8px; }
+.test-quote::after { content: '"'; font-size: 1.4rem; color: var(--orange); line-height: 0; vertical-align: -8px; }
+
+.test-author { display: flex; align-items: center; gap: 12px; }
+.test-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800; font-size: 1rem;
+  color: #fff;
+}
+.av1 { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.av2 { background: linear-gradient(135deg, #10b981, #059669); }
+.av3 { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+.av4 { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+.av5 { background: linear-gradient(135deg, #ef4444, #dc2626); }
+.av6 { background: linear-gradient(135deg, #ec4899, #db2777); }
+
+.test-name { font-family: 'Montserrat', sans-serif; font-size: 0.9rem; font-weight: 800; color: var(--dark); }
+.test-role { font-size: 0.72rem; color: var(--light); }
+
+.test-controls { display: flex; justify-content: center; gap: 10px; margin-top: 2rem; }
+
+/* ═══════════════════════════════════════
+   12. CONTACT
+═══════════════════════════════════════ */
+#contact { background: var(--white); }
+
+.contact-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .contact-inner { grid-template-columns: 1.2fr 1fr; }
+}
+
+.contact-form { display: flex; flex-direction: column; gap: 14px; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
+
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 0.76rem; font-weight: 700; color: var(--dark); letter-spacing: 0.04em; }
+
+.form-input, .form-textarea {
+  padding: 13px 16px;
+  border: 1.5px solid rgba(0,0,0,0.1);
+  border-radius: var(--r-sm);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.87rem;
+  color: var(--dark);
+  background: var(--bg);
+  transition: all 0.25s ease;
+  outline: none;
+  width: 100%;
+  min-height: 48px;
+}
+.form-input:focus, .form-textarea:focus {
+  border-color: var(--orange);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(245,158,11,0.12);
+}
+.form-input.error, .form-textarea.error { border-color: #ef4444; box-shadow: 0 0 0 4px rgba(239,68,68,0.1); }
+.form-input::placeholder, .form-textarea::placeholder { color: var(--light); }
+
+.form-textarea { resize: vertical; min-height: 120px; }
+
+.form-submit {
+  padding: 15px 36px;
+  background: var(--orange);
+  color: #fff;
+  border-radius: 50px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700; font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  border: none;
+  transition: all 0.28s var(--ease);
+  box-shadow: 0 6px 20px rgba(245,158,11,0.35);
+  min-height: 52px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.form-submit:hover { background: var(--orange-d); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(245,158,11,0.45); }
+
+.contact-info { display: flex; flex-direction: column; gap: 20px; }
+
+.contact-info h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.4rem; font-weight: 800;
+  color: var(--dark); margin-bottom: 0.4rem;
+}
+.contact-info > p { font-size: 0.85rem; color: var(--mid); line-height: 1.7; margin-bottom: 0.5rem; }
+
+.ci-card {
+  background: var(--bg);
+  border-radius: var(--r-sm);
+  padding: 18px 20px;
+  display: flex; align-items: flex-start; gap: 14px;
+  border: 1px solid var(--border);
+  transition: all 0.25s ease;
+}
+.ci-card:hover { border-color: rgba(245,158,11,0.35); box-shadow: 0 6px 20px rgba(245,158,11,0.08); }
+
+.ci-icon {
+  width: 42px; height: 42px; flex-shrink: 0;
+  background: var(--orange-lt);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+}
+.ci-label { font-size: 0.68rem; font-weight: 700; color: var(--orange); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 3px; }
+.ci-value { font-size: 0.85rem; color: var(--dark); font-weight: 500; }
+
+/* ═══════════════════════════════════════
+   13. FOOTER
+═══════════════════════════════════════ */
+footer {
+  background: linear-gradient(160deg, #111827 0%, #0f172a 100%);
+  color: rgba(255,255,255,0.55);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: clamp(24px,4vw,60px);
+  padding: clamp(48px,7vw,80px) clamp(20px,5%,80px) clamp(32px,5vw,60px);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+@media (max-width: 768px) {
+  .footer-top { grid-template-columns: 1fr; }
+}
+
+.footer-logo {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 1rem;
+}
+.footer-logo-icon {
+  width: 40px; height: 40px;
+  background: var(--orange);
+  border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900; font-size: 1rem;
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(245,158,11,0.4);
+}
+.footer-logo-name {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800; font-size: 1rem; color: #fff;
+}
+.footer-logo-name span { color: var(--orange); }
+
+.footer-desc { font-size: 0.82rem; line-height: 1.8; margin-bottom: 1.5rem; max-width: 260px; }
+
+.footer-store-btns { display: flex; flex-direction: column; gap: 10px; }
+.footer-store-btn {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 16px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.25s ease;
+  max-width: 180px;
+  min-height: 48px;
+}
+.footer-store-btn:hover { background: rgba(245,158,11,0.15); border-color: rgba(245,158,11,0.35); }
+.footer-store-btn svg { width: 20px; height: 20px; fill: #fff; flex-shrink: 0; }
+
+.footer-col-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem; font-weight: 800;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: #fff; margin-bottom: 1.2rem;
+}
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.footer-links a {
+  display: flex; align-items: center;
+  padding: 8px 0;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.48);
+  transition: all 0.22s ease;
+  min-height: 44px;
+}
+.footer-links a:hover { color: var(--orange); padding-left: 6px; }
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px clamp(20px,5%,80px);
+  font-size: 0.75rem;
+}
+
+.footer-socials { display: flex; gap: 10px; }
+.footer-soc {
+  width: 38px; height: 38px;
+  min-width: 44px; min-height: 44px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.85rem;
+  transition: all 0.25s ease;
+}
+.footer-soc:hover { background: var(--orange); border-color: var(--orange); color: #fff; box-shadow: 0 4px 16px rgba(245,158,11,0.4); transform: translateY(-2px); }
+
+/* ═══════════════════════════════════════
+   FLOATING BUTTONS
+═══════════════════════════════════════ */
+#scroll-top {
+  position: fixed;
+  bottom: clamp(16px,4vw,30px);
+  right: clamp(16px,4vw,30px);
+  z-index: 400;
+  width: 48px; height: 48px;
+  background: var(--orange);
+  color: #fff;
+  border-radius: 50%;
+  border: none;
+  font-size: 1.2rem;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 20px rgba(245,158,11,0.4);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s var(--ease);
+}
+#scroll-top.show { opacity: 1; transform: translateY(0); }
+#scroll-top:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(245,158,11,0.5); }
+
+#whatsapp {
+  position: fixed;
+  bottom: clamp(16px,4vw,30px);
+  left: clamp(16px,4vw,30px);
+  z-index: 400;
+  width: 52px; height: 52px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 20px rgba(37,211,102,0.4);
+  transition: all 0.28s var(--ease);
+}
+#whatsapp:hover { transform: scale(1.12) translateY(-2px); box-shadow: 0 10px 28px rgba(37,211,102,0.5); }
+#whatsapp svg { width: 26px; height: 26px; fill: #fff; }
+
+/* Section divider gradient */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(245,158,11,0.25), transparent);
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ PRELOADER ═══ -->
+<div id="preloader">
+  <div class="pre-logo">
+    <div class="pre-logo-icon">α</div>
+    <div class="pre-logo-text">Alpha <span>Design</span></div>
+  </div>
+  <div class="pre-bar-wrap">
+    <div class="pre-bar-fill"></div>
+  </div>
+  <div class="pre-label">Loading experience...</div>
+</div>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">α</div>
+    <span class="nav-logo-name">Alpha <span>Design</span> Spot</span>
+  </a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero" class="active">Home</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#screenshots">Screenshots</a></li>
+    <li><a href="#category">Category</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <button class="nav-cta">Get Started →</button>
+  <button class="ham-btn" id="hamBtn" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Drawer -->
+<div id="mob-menu">
+  <a href="#hero">Home</a>
+  <a href="#features">Features</a>
+  <a href="#screenshots">Screenshots</a>
+  <a href="#category">Category</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#contact">Contact</a>
+  <a href="#" class="mob-cta">Get Started Free</a>
+</div>
+
+
+<!-- ═══ 2. HERO ═══ -->
+<section id="hero">
+  <div class="hero-shape s1"></div>
+  <div class="hero-shape s2"></div>
+  <div class="hero-shape s3"></div>
+
+  <div class="hero-inner">
+    <!-- Left -->
+    <div>
+      <div class="hero-tag">◆ Digital Marketing Platform</div>
+      <h1 class="hero-h1">
+        This is an App to<br>
+        <span>Increase the Growth</span><br>
+        of Your Business.
+      </h1>
+      <p class="hero-p">Alpha Design Spot helps brands dominate digital landscapes with AI-powered marketing tools, analytics, and automated campaigns — all from one beautiful platform.</p>
+
+      <div class="hero-btns">
+        <!-- App Store -->
+        <a href="#" class="store-btn">
+          <svg viewBox="0 0 814 1000"><path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-42.8-155.5-109.7C46.3 734.1 0 642.4 0 554.6c0-175.2 113.4-267.8 224.5-267.8 59.2 0 108.4 39.2 146.4 39.2 36 0 92.7-41.5 160.6-41.5 25.8 0 108.2 2.6 168.6 71.4zm-80.5-171.1c31.1-36.9 53.1-88.1 53.1-139.3 0-7.1-.6-14.3-1.9-20.1-50.6 1.9-110.8 33.7-147.1 75.8-28.5 32.4-55.1 83.6-55.1 135.5 0 7.8 1.3 15.6 1.9 18.1 3.2.6 8.4 1.3 13.6 1.3 45.4 0 102.5-30.4 135.5-71.3z"/></svg>
+          <div class="store-btn-text">
+            <span class="store-btn-line1">Download on the</span>
+            <span class="store-btn-line2">App Store</span>
+          </div>
+        </a>
+        <!-- Google Play -->
+        <a href="#" class="store-btn">
+          <svg viewBox="0 0 512 512"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l2.7 1.5 246.9-246.9v-5.8L47 0zm425.6 225L380 179.1 317.3 241.8 380 304.4l92.8-55c26.5-15.2 26.5-39.9-.2-55.2zm-87 95L242 467.5c-20.6 20.6-54.1 21.3-75.6 1.6l-3.2-2.4 246.9-246.9 2.7 1.5 11.4 6.5c33 18.9 33 49.4 0 68.4l-82.9 24.8z"/></svg>
+          <div class="store-btn-text">
+            <span class="store-btn-line1">Get it on</span>
+            <span class="store-btn-line2">Google Play</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <strong>50K+</strong>
+          <span>Downloads</span>
+        </div>
+        <div class="hero-stat">
+          <strong>4.9★</strong>
+          <span>App Rating</span>
+        </div>
+        <div class="hero-stat">
+          <strong>120+</strong>
+          <span>Templates</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Phone Mockups -->
+    <div class="hero-phones">
+      <div class="phone-mock phone1">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="ps-topbar"><div class="ps-dot"></div><div class="ps-bell"></div></div>
+            <div class="ps-card" style="flex:1.2">
+              <div class="ps-bar fill" style="width:75%"></div>
+              <div class="ps-bar" style="width:55%"></div>
+              <div class="ps-mini-grid">
+                <div class="ps-mini"></div>
+                <div class="ps-mini"></div>
+              </div>
+            </div>
+            <div class="ps-card ps-card-accent" style="padding:8px">
+              <div class="ps-bar" style="background:rgba(255,255,255,0.3);width:60%"></div>
+              <div class="ps-bar" style="background:rgba(255,255,255,0.2);width:40%"></div>
+            </div>
+            <div class="ps-card">
+              <div class="ps-row">
+                <div class="ps-circle"></div>
+                <div class="ps-lines"><div class="ps-line"></div><div class="ps-line s"></div></div>
+              </div>
+              <div class="ps-row">
+                <div class="ps-circle" style="background:#10b981"></div>
+                <div class="ps-lines"><div class="ps-line"></div><div class="ps-line s"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone-mock phone2">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="ps-topbar"><div class="ps-dot"></div><div class="ps-bell"></div></div>
+            <div class="ps-card">
+              <div class="ps-bar fill" style="width:85%"></div>
+              <div class="ps-bar fill2" style="width:65%"></div>
+              <div class="ps-bar" style="width:50%"></div>
+            </div>
+            <div class="ps-mini-grid">
+              <div class="ps-mini" style="height:50px"></div>
+              <div class="ps-mini" style="height:50px;background:rgba(16,185,129,0.12)"></div>
+            </div>
+            <div class="ps-card">
+              <div class="ps-bar" style="width:70%"></div>
+              <div class="ps-bar s" style="width:45%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone-mock phone3">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="ps-topbar"><div class="ps-dot"></div><div class="ps-bell"></div></div>
+            <div class="ps-card ps-card-accent">
+              <div class="ps-bar" style="background:rgba(255,255,255,0.4);width:55%"></div>
+              <div class="ps-bar" style="background:rgba(255,255,255,0.25);width:70%"></div>
+            </div>
+            <div class="ps-card">
+              <div class="ps-row">
+                <div class="ps-circle" style="background:#3b82f6"></div>
+                <div class="ps-lines"><div class="ps-line"></div><div class="ps-line s"></div></div>
+              </div>
+            </div>
+            <div class="ps-mini-grid">
+              <div class="ps-mini"></div>
+              <div class="ps-mini" style="background:rgba(59,130,246,0.12)"></div>
+              <div class="ps-mini" style="background:rgba(16,185,129,0.12)"></div>
+              <div class="ps-mini"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══ 3. ABOUT ═══ -->
+<section id="about" class="sec-pad">
+  <div class="about-header">
+    <div class="section-tag reveal up">App Highlights</div>
+    <h2 class="sec-title reveal up d1">About The <span>App</span></h2>
+    <p class="sec-sub reveal up d2">Alpha Design Spot is a next-generation digital marketing suite built for modern businesses who want results without the complexity.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-card reveal up d1">
+      <div class="about-icon"><span>🎯</span></div>
+      <h3>Smart Campaigns</h3>
+      <p>Launch AI-optimised marketing campaigns that target the right audience at the right moment — automatically.</p>
+    </div>
+    <div class="about-card reveal up d2">
+      <div class="about-icon"><span>📊</span></div>
+      <h3>Live Analytics</h3>
+      <p>Real-time dashboards that surface the insights that matter, turning complex data into actionable decisions.</p>
+    </div>
+    <div class="about-card reveal up d3">
+      <div class="about-icon"><span>⚡</span></div>
+      <h3>Rapid Growth</h3>
+      <p>Proven frameworks and automation tools that help your brand reach more people, faster than ever before.</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══ 4. FEATURES ═══ -->
+<section id="features" class="sec-pad">
+  <div class="features-header">
+    <div class="section-tag reveal up">Core Features</div>
+    <h2 class="sec-title reveal up d1">Application <span>Features</span></h2>
+    <p class="sec-sub reveal up d2">Everything your digital marketing team needs, packed into one beautifully crafted platform.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card reveal up">
+      <div class="feat-icon-wrap">🤖</div>
+      <h3>AI Content Generator</h3>
+      <p>Generate high-converting ad copy, emails, and social posts using advanced AI trained on top-performing campaigns.</p>
+    </div>
+    <div class="feat-card reveal up d1">
+      <div class="feat-icon-wrap">📈</div>
+      <h3>Performance Tracking</h3>
+      <p>Monitor every click, conversion, and cost in real time with unified reporting across all platforms.</p>
+    </div>
+    <div class="feat-card reveal up d2">
+      <div class="feat-icon-wrap">🎨</div>
+      <h3>Design Studio</h3>
+      <p>Create stunning visuals with 120+ professionally designed templates — no design experience needed.</p>
+    </div>
+    <div class="feat-card reveal up d3">
+      <div class="feat-icon-wrap">📱</div>
+      <h3>Social Scheduler</h3>
+      <p>Plan, preview, and schedule posts across every platform from a single elegant calendar view.</p>
+    </div>
+    <div class="feat-card reveal up d4">
+      <div class="feat-icon-wrap">🔍</div>
+      <h3>SEO Optimizer</h3>
+      <p>Smart keyword suggestions, on-page analysis, and competitor benchmarking built directly into your workflow.</p>
+    </div>
+    <div class="feat-card reveal up d5">
+      <div class="feat-icon-wrap">💬</div>
+      <h3>Chat Automation</h3>
+      <p>Deploy AI chatbots that qualify leads, answer FAQs, and book appointments — 24/7 without a team member.</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══ 5. SHOWCASE ═══ -->
+<section id="showcase" class="sec-pad">
+  <div class="showcase-inner">
+    <div>
+      <div class="section-tag reveal up">Platform Demo</div>
+      <h2 class="sec-title reveal up d1">See It in <span>Action</span></h2>
+      <p class="sec-sub reveal up d2">Watch how Alpha Design Spot transforms a complex marketing workflow into a few simple taps — and delivers results that speak for themselves.</p>
+      <div style="margin-top:2rem;display:flex;gap:12px;flex-wrap:wrap" class="reveal up d3">
+        <a href="#" class="btn-primary">▶ Watch Demo</a>
+        <a href="#" class="btn-outline">Learn More →</a>
+      </div>
+    </div>
+    <div>
+      <div class="showcase-gallery reveal up d2">
+        <div class="sg-card">
+          <div class="sg-inner sgc1">📊</div>
+        </div>
+        <div class="sg-card">
+          <div class="sg-inner sgc2">🎯</div>
+        </div>
+        <div class="sg-card">
+          <div class="sg-inner sgc3">🚀</div>
+        </div>
+        <div class="sg-card">
+          <div class="sg-inner sgc4">💡</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══ 6. CUSTOM FRAME ═══ -->
+<section id="custom-frame" class="sec-pad" style="background:var(--bg)">
+  <div class="cf-inner">
+    <div class="cf-phones reveal up">
+      <div class="cf-phone p1">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="ps-topbar"><div class="ps-dot"></div><div class="ps-bell"></div></div>
+            <div class="ps-card ps-card-accent"><div class="ps-bar" style="background:rgba(255,255,255,0.4);width:70%"></div><div class="ps-bar" style="background:rgba(255,255,255,0.25);width:50%"></div></div>
+            <div class="ps-card"><div class="ps-bar fill" style="width:80%"></div><div class="ps-bar" style="width:60%"></div></div>
+            <div class="ps-mini-grid"><div class="ps-mini"></div><div class="ps-mini" style="background:rgba(16,185,129,0.12)"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="cf-phone p2">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="ps-topbar"><div class="ps-dot"></div><div class="ps-bell"></div></div>
+            <div class="ps-card"><div class="ps-row"><div class="ps-circle"></div><div class="ps-lines"><div class="ps-line"></div><div class="ps-line s"></div></div></div></div>
+            <div class="ps-card"><div class="ps-bar fill" style="width:65%"></div><div class="ps-bar fill2" style="width:45%"></div></div>
+            <div class="ps-card ps-card-accent"><div class="ps-bar" style="background:rgba(255,255,255,0.4);width:55%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cf-cards">
+      <div class="section-tag reveal up">Why Choose Us</div>
+      <h2 class="sec-title reveal up d1">Fully <span>Customized</span><br>For You</h2>
+      <div class="cf-card reveal up d2">
+        <div class="cf-card-icon">🌐</div>
+        <div>
+          <h4>Multi-Platform Sync</h4>
+          <p>Connect all your marketing channels in one place — Google, Meta, TikTok, and more, all synced in real time.</p>
+        </div>
+      </div>
+      <div class="cf-card reveal up d3">
+        <div class="cf-card-icon">🔒</div>
+        <div>
+          <h4>Enterprise Security</h4>
+          <p>Bank-grade encryption, GDPR compliance, and granular team permissions keep your data safe at all times.</p>
+        </div>
+      </div>
+      <div class="cf-card reveal up d4">
+        <div class="cf-card-icon">🎛️</div>
+        <div>
+          <h4>Custom Dashboards</h4>
+          <p>Build your perfect view — drag and drop widgets, custom KPIs, and branded reports for every stakeholder.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══ 7. CATEGORY ═══ -->
+<section id="category" class="sec-pad">
+  <div class="cat-header">
+    <div class="section-tag reveal up">Explore</div>
+    <h2 class="sec-title reveal up d1">Browse by <span>Category</span></h2>
+    <p class="sec-sub reveal up d2">Find the tools that match your marketing goals — from brand building to paid growth and beyond.</p>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card reveal up">
+      <div class="cat-emoji">📢</div>
+      <div class="cat-tag">✦ Most Popular</div>
+      <h3>Brand Marketing</h3>
+      <p>Build a recognisable, trusted brand across every channel with templates, tone guides, and visual systems.</p>
+      <a href="#" class="explore-btn">Explore Category</a>
+    </div>
+    <div class="cat-card highlighted reveal up d1">
+      <div class="cat-emoji">🚀</div>
+      <div class="cat-tag">✦ Growth Tools</div>
+      <h3>Performance Ads</h3>
+      <p>Launch targeted campaigns that drive measurable results — clicks, leads, and conversions at scale.</p>
+      <a href="#" class="explore-btn">Explore Category</a>
+    </div>
+    <div class="cat-card reveal up d2">
+      <div class="cat-emoji">📧</div>
+      <div class="cat-tag">✦ Engagement</div>
+      <h3>Email & Automation</h3>
+      <p>Design beautiful email journeys and set up smart automation flows that nurture leads around the clock.</p>
+      <a href="#" class="explore-btn">Explore Category</a>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══ 8. STATISTICS ═══ -->
+<section id="statistics" class="sec-pad">
+  <div class="stats-glow g1"></div>
+  <div class="stats-glow g2"></div>
+  <div class="stats-header">
+    <div class="section-tag reveal up" style="color:var(--orange);background:rgba(245,158,11,0.15)">Our Numbers</div>
+    <h2 class="sec-title reveal up d1">Trusted by <span>Thousands</span></h2>
+    <p class="sec-sub reveal up d2" style="margin:0 auto;color:rgba(255,255,255,0.45)">The numbers that reflect our commitment to helping businesses grow faster and smarter.</p>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card reveal up">
+      <span class="stat-num" data-target="50000" data-suffix="K+">0</span>
+      <div class="stat-label">App Downloads</div>
+    </div>
+    <div class="stat-card reveal up d1">
+      <span class="stat-num" data-target="120" data-suffix="+">0</span>
+      <div class="stat-label">Unique Templates</div>
+    </div>
+    <div class="stat-card reveal up d2">
+      <span class="stat-num" data-target="80" data-suffix="+">0</span>
+      <div class="stat-label">Unique Videos</div>
+    </div>
+    <div class="stat-card reveal up d3">
+      <span class="stat-num" data-target="4.9" data-suffix="★" data-decimal="1">0</span>
+      <div class="stat-label">Total Reviews</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider" style="background:linear-gradient(to right,transparent,rgba(245,158,11,0.15),transparent)"></div>
+
+<!-- ═══ 9. SCREENSHOTS ═══ -->
+<section id="screenshots" class="sec-pad">
+  <div class="section-tag reveal up" style="display:block;text-align:center;margin-bottom:1rem">App Preview</div>
+  <h2 class="sec-title reveal up d1" style="text-align:center">App <span>Screenshots</span></h2>
+
+  <div style="overflow:hidden;margin-top:2.5rem">
+    <div class="ss-track" id="ssTrack">
+      <!-- 8 mockup screens -->
+      <div class="ss-phone">
+        <div class="phone-frame">
+          <div class="phone-screen" style="background:linear-gradient(145deg,#fef3c7,#fff7ed)">
+            <div class="ps-topbar"><div class="ps-dot"></div><div class="ps-bell"></div></div>
+            <div class="ps-card ps-card-accent"><div class="ps-bar" style="background:rgba(255,255,255,0.5);width:70%"></div><div class="ps-bar" style="background:rgba(255,255,255,0.3);width:50%"></div></div>
+            <div class="ps-card"><div class="ps-bar fill" style="width:80%"></div><div class="ps-bar" style="width:60%"></div><div class="ps-bar fill2" style="width:45%"></div></div>
+            <div class="ps-mini-grid"><div class="ps-mini"></div><div class="ps-mini" style="background:rgba(16,185,129,0.12)"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ss-phone">
+        <div class="phone-frame">
+          <div class="phone-screen" style="background:linear-gradient(145deg,#d1fae5,#ecfdf5)">
+            <div class="ps-topbar"><div class="ps-dot" style="background:#10b981"></div><div class="ps-bell"></div></div>
+            <div class="ps-card"><div class="ps-row"><div class="ps-circle" style="background:#10b981"></div><div class="ps-lines"><div class="ps-line"></div><div class="ps-line s"></div></div></div><div class="ps-row"><div class="ps-circle"></div><div class="ps-lines"><div class="ps-line"></div><div class="ps-line s"></div></div></div></div>
+            <div class="ps-card"><div class="ps-bar fill2" style="width:75%"></div><div class="ps-bar" style="width:50%"></div></div>
+            <div class="ps-mini-grid"><div class="ps-mini" style="background:rgba(16,185,129,0.15)"></div><div class="ps-mini"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ss-phone">
+        <div class="phone-frame">
+          <div class="phone-screen" style="background:linear-gradient(145deg,#dbeafe,#eff6ff)">
+            <div class="ps-topbar"><div class="ps-dot" style="background:#3b82f6"></div><div class="ps-bell"></div></div>
+            <div class="ps-card"><div class="ps-bar" style="background:#3b82f6;width:80%"></div><div class="ps-bar" style="width:55%"></div></div>
+            <div class="ps-card" style="background:#3b82f6"><div class="ps-bar" style="background:rgba(255,255,255,0.4);width:65%"></div><div class="ps-bar" style="background:rgba(255,255,255,0.25);width:45%"></div></div>
+            <div class="ps-mini-grid"><div class="ps-mini" style="background:rgba(59,130,246,0.15)"></div><div class="ps-mini"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ss-phone">
+        <div class="phone-frame">
+          <div class="phone-screen" style="background:linear-gradient(145deg,#fce7f3,#fdf2f8)">
+            <div class="ps-topbar"><div class="ps-dot" style="background:#ec4899"></div><div class="ps-bell"></div></div>
+            <div class="ps-card"><div class="ps-bar" style="background:#ec4899;width:70%"></div><div class="ps-bar" style="width:50%"></div><div class="ps-bar" style="width:80%"></div></div>
+            <div class="ps-mini-grid"><div class="ps-mini" style="background:rgba(236,72,153,0.12)"></div><div class="ps-mini"></div><div class="ps-mini"></div><div class="ps-mini" style="background:rgba(236,72,153,0.08)"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ss-phone">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="ps-topbar"><div class="ps-dot"></div><div class="ps-bell"></div></div>
+            <div class="ps-card ps-card-accent"><div class="ps-bar" style="background:rgba(255,255,255,0.4);width:60%"></div></div>
+            <div class="ps-card"><div class="ps-bar fill" style="width:85%"></div><div class="ps-bar" style="width:65%"></div></div>
+            <div class="ps-card"><div class="ps-row"><div class="ps-circle"></div><div class="ps-lines"><div class="ps-line"></div><div class="ps-line s"></div></div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ss-phone">
+        <div class="phone-frame">
+          <div class="phone-screen" style="background:linear-gradient(145deg,#f5f3ff,#ede9fe)">
+            <div class="ps-topbar"><div class="ps-dot" style="background:#8b5cf6"></div><div class="ps-bell"></div></div>
+            <div class="ps-card"><div class="ps-bar" style="background:#8b5cf6;width:75%"></div><div class="ps-bar" style="width:55%"></div></div>
+            <div class="ps-mini-grid"><div class="ps-mini" style="background:rgba(139,92,246,0.15)"></div><div class="ps-mini"></div><div class="ps-mini"></div><div class="ps-mini" style="background:rgba(139,92,246,0.1)"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ss-controls">
+    <button class="ss-btn" id="ssPrev">←</button>
+    <div class="ss-dots" id="ssDots">
+      <div class="ss-dot active"></div>
+      <div class="ss-dot"></div>
+      <div class="ss-dot"></div>
+      <div class="ss-dot"></div>
+    </div>
+    <button class="ss-btn" id="ssNext">→</button>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══ 10. PRICING ═══ -->
+<section id="pricing" class="sec-pad">
+  <div class="pricing-header">
+    <div class="section-tag reveal up">Simple Pricing</div>
+    <h2 class="sec-title reveal up d1">Choose Your <span>Plan</span></h2>
+    <p class="sec-sub reveal up d2">No hidden fees. No long-term contracts. Upgrade or downgrade anytime.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card reveal up">
+      <div class="price-plan">Starter</div>
+      <h3>Basic</h3>
+      <div class="price-amount"><sup>₹</sup>999</div>
+      <div class="price-period">per month, billed monthly</div>
+      <div class="price-divider"></div>
+      <ul class="price-feats">
+        <li class="price-feat">5 Active Campaigns</li>
+        <li class="price-feat">20 Templates</li>
+        <li class="price-feat">Basic Analytics</li>
+        <li class="price-feat">Email Support</li>
+      </ul>
+      <a href="#" class="btn-outline" style="width:100%;justify-content:center">Get Started</a>
+    </div>
+
+    <div class="price-card popular reveal up d1">
+      <div class="popular-badge">⭐ Most Popular</div>
+      <div class="price-plan">Professional</div>
+      <h3>Growth</h3>
+      <div class="price-amount"><sup>₹</sup>2,499</div>
+      <div class="price-period">per month, billed monthly</div>
+      <div class="price-divider"></div>
+      <ul class="price-feats">
+        <li class="price-feat">25 Active Campaigns</li>
+        <li class="price-feat">80+ Templates</li>
+        <li class="price-feat">Advanced Analytics</li>
+        <li class="price-feat">AI Content Generator</li>
+        <li class="price-feat">Priority Support</li>
+      </ul>
+      <a href="#" class="btn-primary" style="width:100%;justify-content:center">Get Started</a>
+    </div>
+
+    <div class="price-card reveal up d2">
+      <div class="price-plan">Enterprise</div>
+      <h3>Scale</h3>
+      <div class="price-amount"><sup>₹</sup>5,999</div>
+      <div class="price-period">per month, billed monthly</div>
+      <div class="price-divider"></div>
+      <ul class="price-feats">
+        <li class="price-feat">Unlimited Campaigns</li>
+        <li class="price-feat">All 120+ Templates</li>
+        <li class="price-feat">Custom Dashboards</li>
+        <li class="price-feat">API Access</li>
+        <li class="price-feat">Dedicated Account Manager</li>
+      </ul>
+      <a href="#" class="btn-outline" style="width:100%;justify-content:center">Get Started</a>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══ 11. TESTIMONIALS ═══ -->
+<section id="testimonials" class="sec-pad">
+  <div class="test-header">
+    <div class="section-tag reveal up">Reviews</div>
+    <h2 class="sec-title reveal up d1">What Our <span>Users Say</span></h2>
+    <p class="sec-sub reveal up d2">Real stories from real businesses that have grown with Alpha Design Spot.</p>
+  </div>
+
+  <div class="test-track-wrap">
+    <div class="test-track" id="testTrack">
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">The AI content generator alone has saved our team 15 hours a week. The results have been exceptional — our engagement went up 3x in the first month.</p>
+        <div class="test-author">
+          <div class="test-avatar av1">R</div>
+          <div><div class="test-name">Riya Sharma</div><div class="test-role">Marketing Director, TechCo</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">We scaled from ₹1L to ₹10L in monthly revenue within 6 months of using this platform. The campaign automation is simply incredible.</p>
+        <div class="test-author">
+          <div class="test-avatar av2">A</div>
+          <div><div class="test-name">Aryan Mehta</div><div class="test-role">Founder, GrowthLab</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">The design templates are stunning. Our social media presence went from zero to 50k followers in three months. Worth every rupee.</p>
+        <div class="test-author">
+          <div class="test-avatar av3">P</div>
+          <div><div class="test-name">Priya Nair</div><div class="test-role">Brand Manager, StyleCo</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">Finally, a marketing tool that doesn't require a 3-week onboarding. I was running campaigns on day one and seeing results by week one.</p>
+        <div class="test-author">
+          <div class="test-avatar av4">K</div>
+          <div><div class="test-name">Karan Gupta</div><div class="test-role">CEO, StartupBase</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">The analytics are mind-blowing. I finally understand exactly what's working and why. This is the clearest ROI I've seen from any marketing tool.</p>
+        <div class="test-author">
+          <div class="test-avatar av5">S</div>
+          <div><div class="test-name">Sneha Patel</div><div class="test-role">E-commerce Lead, ShopFast</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">Customer support is world-class. Every question answered in minutes. The platform itself practically runs itself. Highly recommended to any growing brand.</p>
+        <div class="test-author">
+          <div class="test-avatar av6">M</div>
+          <div><div class="test-name">Mihir Joshi</div><div class="test-role">Co-founder, AdAgency Pro</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="test-controls">
+    <button class="ss-btn" id="testPrev">←</button>
+    <button class="ss-btn" id="testNext">→</button>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══ 12. CONTACT ═══ -->
+<section id="contact" class="sec-pad">
+  <div style="text-align:center;margin-bottom:clamp(36px,5vw,56px)">
+    <div class="section-tag reveal up">Get In Touch</div>
+    <h2 class="sec-title reveal up d1">Let's <span>Talk</span></h2>
+    <p class="sec-sub reveal up d2" style="margin:0.8rem auto 0">Have a question or ready to grow? Our team is standing by to help.</p>
+  </div>
+
+  <div class="contact-inner">
+    <!-- Form -->
+    <form class="contact-form" id="contactForm" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">Full Name</label>
+          <input type="text" id="fname" class="form-input" placeholder="John Doe" required>
+        </div>
+        <div class="form-group">
+          <label for="femail">Email Address</label>
+          <input type="email" id="femail" class="form-input" placeholder="you@example.com" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="fphone">Phone Number</label>
+        <input type="tel" id="fphone" class="form-input" placeholder="+91 98765 43210">
+      </div>
+      <div class="form-group">
+        <label for="fmessage">Message</label>
+        <textarea id="fmessage" class="form-textarea" placeholder="Tell us about your goals..." required></textarea>
+      </div>
+      <button type="submit" class="form-submit">
+        Send Message →
+      </button>
+    </form>
+
+    <!-- Info -->
+    <div class="contact-info reveal right">
+      <div>
+        <h3>Ready to Grow?</h3>
+        <p>Whether you're a startup or an enterprise, our team is here to help you build and scale your digital marketing presence.</p>
+      </div>
+      <div class="ci-card">
+        <div class="ci-icon">📍</div>
+        <div><div class="ci-label">Address</div><div class="ci-value">204, Digital Tower, Sector 18, Gurugram, Haryana 122001</div></div>
+      </div>
+      <div class="ci-card">
+        <div class="ci-icon">📞</div>
+        <div><div class="ci-label">Phone</div><div class="ci-value">+91 98765 43210</div></div>
+      </div>
+      <div class="ci-card">
+        <div class="ci-icon">✉️</div>
+        <div><div class="ci-label">Email</div><div class="ci-value">hello@alphadesignspot.com</div></div>
+      </div>
+      <div class="ci-card">
+        <div class="ci-icon">🕐</div>
+        <div><div class="ci-label">Working Hours</div><div class="ci-value">Mon–Sat: 9 AM – 7 PM IST</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 13. FOOTER ═══ -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">
+        <div class="footer-logo-icon">α</div>
+        <div class="footer-logo-name">Alpha <span>Design</span> Spot</div>
+      </div>
+      <p class="footer-desc">India's fastest-growing digital marketing platform — helping brands of all sizes grow smarter, faster, and further.</p>
+      <div class="footer-store-btns">
+        <a href="#" class="footer-store-btn">
+          <svg viewBox="0 0 814 1000"><path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-42.8-155.5-109.7C46.3 734.1 0 642.4 0 554.6c0-175.2 113.4-267.8 224.5-267.8 59.2 0 108.4 39.2 146.4 39.2 36 0 92.7-41.5 160.6-41.5 25.8 0 108.2 2.6 168.6 71.4zm-80.5-171.1c31.1-36.9 53.1-88.1 53.1-139.3 0-7.1-.6-14.3-1.9-20.1-50.6 1.9-110.8 33.7-147.1 75.8-28.5 32.4-55.1 83.6-55.1 135.5 0 7.8 1.3 15.6 1.9 18.1 3.2.6 8.4 1.3 13.6 1.3 45.4 0 102.5-30.4 135.5-71.3z"/></svg>
+          App Store
+        </a>
+        <a href="#" class="footer-store-btn">
+          <svg viewBox="0 0 512 512"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l2.7 1.5 246.9-246.9v-5.8L47 0zm425.6 225L380 179.1 317.3 241.8 380 304.4l92.8-55c26.5-15.2 26.5-39.9-.2-55.2zm-87 95L242 467.5c-20.6 20.6-54.1 21.3-75.6 1.6l-3.2-2.4 246.9-246.9 2.7 1.5 11.4 6.5c33 18.9 33 49.4 0 68.4l-82.9 24.8z"/></svg>
+          Google Play
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Resources</div>
+      <ul class="footer-links">
+        <li><a href="#">Documentation</a></li>
+        <li><a href="#">API Reference</a></li>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Templates</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 Alpha Design Spot. All rights reserved.</span>
+    <div class="footer-socials">
+      <a href="#" class="footer-soc">𝕏</a>
+      <a href="#" class="footer-soc">f</a>
+      <a href="#" class="footer-soc">in</a>
+      <a href="#" class="footer-soc">📷</a>
+      <a href="#" class="footer-soc">▶</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Buttons -->
+<button id="scroll-top" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<a href="https://wa.me/919876543210" id="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- ═══════════════════════════════════════
+   JAVASCRIPT
+═══════════════════════════════════════ -->
+<script>
+// ─── PRELOADER ───
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('preloader').classList.add('out');
+  }, 2000);
+});
+
+// ─── iOS GLASS NAVBAR ───
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY > 30;
+  nav.classList.toggle('scrolled', scrolled);
+  document.getElementById('scroll-top').classList.toggle('show', window.scrollY > 500);
+}, { passive: true });
+
+// ─── HAMBURGER ───
+const hamBtn = document.getElementById('hamBtn');
+const mobMenu = document.getElementById('mob-menu');
+hamBtn.addEventListener('click', () => {
+  hamBtn.classList.toggle('open');
+  mobMenu.classList.toggle('open');
+  document.body.style.overflow = mobMenu.classList.contains('open') ? 'hidden' : '';
+});
+mobMenu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    hamBtn.classList.remove('open');
+    mobMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+});
+
+// Close on outside click
+document.addEventListener('click', (e) => {
+  if (!nav.contains(e.target) && !mobMenu.contains(e.target)) {
+    hamBtn.classList.remove('open');
+    mobMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+});
+
+// ─── SMOOTH SCROLL ───
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href');
+    if (id === '#') return;
+    const el = document.querySelector(id);
+    if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+
+// ─── SCROLL SPY ───
+const navLinks = document.querySelectorAll('#navLinks a');
+const sections = document.querySelectorAll('section[id]');
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === `#${e.target.id}`);
+      });
+    }
+  });
+}, { threshold: 0.4 });
+sections.forEach(s => spy.observe(s));
+
+// ─── SCROLL REVEAL ───
+const revIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); revIO.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revIO.observe(el));
+
+// ─── COUNTER ANIMATION ───
+function animateCounter(el) {
+  const target = parseFloat(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  const isDecimal = el.dataset.decimal === '1';
+  const duration = 2000;
+  const start = performance.now();
+
+  function step(now) {
+    const t = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - t, 3);
+    const val = target * ease;
+    if (target > 999) {
+      el.textContent = (val / 1000).toFixed(1) + suffix;
+    } else if (isDecimal) {
+      el.textContent = val.toFixed(1) + suffix;
+    } else {
+      el.textContent = Math.floor(val) + suffix;
+    }
+    if (t < 1) requestAnimationFrame(step);
+    else el.textContent = (target > 999 ? (target/1000).toFixed(1) : (isDecimal ? target.toFixed(1) : Math.floor(target))) + suffix;
+  }
+  requestAnimationFrame(step);
+}
+
+const counterIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !e.target.dataset.counted) {
+      e.target.dataset.counted = '1';
+      animateCounter(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.stat-num[data-target]').forEach(el => counterIO.observe(el));
+
+// ─── SCREENSHOTS SLIDER ───
+const ssTrack = document.getElementById('ssTrack');
+const ssDots = document.querySelectorAll('.ss-dot');
+let ssPos = 0;
+const ssCards = ssTrack.querySelectorAll('.ss-phone');
+
+function getSsVisible() {
+  const w = window.innerWidth;
+  return w >= 1024 ? 4 : w >= 640 ? 3 : w >= 480 ? 2 : 1;
+}
+
+function getSsCardWidth() {
+  return ssCards[0].offsetWidth + 20;
+}
+
+function ssMoveToPos(pos) {
+  const visible = getSsVisible();
+  const max = ssCards.length - visible;
+  ssPos = Math.max(0, Math.min(pos, max));
+  ssTrack.style.transform = `translateX(-${ssPos * getSsCardWidth()}px)`;
+  ssDots.forEach((d, i) => d.classList.toggle('active', i === ssPos));
+}
+
+document.getElementById('ssNext').addEventListener('click', () => ssMoveToPos(ssPos + 1));
+document.getElementById('ssPrev').addEventListener('click', () => ssMoveToPos(ssPos - 1));
+ssDots.forEach((d, i) => d.addEventListener('click', () => ssMoveToPos(i)));
+
+// Touch drag
+let ssStartX = 0, ssIsDragging = false;
+ssTrack.addEventListener('mousedown', e => { ssStartX = e.clientX; ssIsDragging = true; ssTrack.style.transition = 'none'; });
+ssTrack.addEventListener('mousemove', e => { if (!ssIsDragging) return; });
+ssTrack.addEventListener('mouseup', e => {
+  if (!ssIsDragging) return;
+  ssIsDragging = false;
+  ssTrack.style.transition = '';
+  const dx = ssStartX - e.clientX;
+  if (Math.abs(dx) > 40) ssMoveToPos(dx > 0 ? ssPos + 1 : ssPos - 1);
+});
+ssTrack.addEventListener('touchstart', e => { ssStartX = e.touches[0].clientX; }, { passive: true });
+ssTrack.addEventListener('touchend', e => {
+  const dx = ssStartX - e.changedTouches[0].clientX;
+  if (Math.abs(dx) > 40) ssMoveToPos(dx > 0 ? ssPos + 1 : ssPos - 1);
+}, { passive: true });
+
+window.addEventListener('resize', () => ssMoveToPos(ssPos), { passive: true });
+
+// ─── TESTIMONIAL SLIDER ───
+const testTrack = document.getElementById('testTrack');
+let testPos = 0;
+const testCards = testTrack.querySelectorAll('.test-card');
+
+function getTestVisible() {
+  return window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1;
+}
+function getTestCardWidth() {
+  return testCards[0].offsetWidth + 20;
+}
+function testMoveTo(pos) {
+  const max = testCards.length - getTestVisible();
+  testPos = Math.max(0, Math.min(pos, max));
+  testTrack.style.transform = `translateX(-${testPos * getTestCardWidth()}px)`;
+}
+
+document.getElementById('testNext').addEventListener('click', () => testMoveTo(testPos + 1));
+document.getElementById('testPrev').addEventListener('click', () => testMoveTo(testPos - 1));
+
+// Test touch
+let testStartX = 0;
+testTrack.addEventListener('touchstart', e => { testStartX = e.touches[0].clientX; }, { passive: true });
+testTrack.addEventListener('touchend', e => {
+  const dx = testStartX - e.changedTouches[0].clientX;
+  if (Math.abs(dx) > 40) testMoveTo(dx > 0 ? testPos + 1 : testPos - 1);
+}, { passive: true });
+
+window.addEventListener('resize', () => testMoveTo(testPos), { passive: true });
+
+// Auto-advance testimonials
+setInterval(() => {
+  const max = testCards.length - getTestVisible();
+  testMoveTo(testPos >= max ? 0 : testPos + 1);
+}, 5000);
+
+// ─── FORM VALIDATION ───
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  let valid = true;
+  const fields = [
+    { id: 'fname', test: v => v.trim().length >= 2 },
+    { id: 'femail', test: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+    { id: 'fmessage', test: v => v.trim().length >= 10 }
+  ];
+  fields.forEach(({ id, test }) => {
+    const el = document.getElementById(id);
+    const ok = test(el.value);
+    el.classList.toggle('error', !ok);
+    if (!ok) valid = false;
+    el.addEventListener('input', () => el.classList.remove('error'), { once: true });
+  });
+  if (valid) {
+    const btn = this.querySelector('.form-submit');
+    btn.textContent = '✓ Message Sent!';
+    btn.style.background = '#10b981';
+    setTimeout(() => { btn.textContent = 'Send Message →'; btn.style.background = ''; this.reset(); }, 3000);
+  }
+});
+
+// ─── HERO PARALLAX ───
+window.addEventListener('scroll', () => {
+  const sy = window.scrollY;
+  const phones = document.querySelectorAll('.phone-mock');
+  phones.forEach((p, i) => {
+    p.style.transform = `translateY(${sy * (0.04 + i * 0.01)}px) ${p.style.transform.replace(/translateY\([^)]*\)\s?/g, '')}`;
+  });
+}, { passive: true });
+
+</script>
+</body>
+</html>
